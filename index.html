@@ -1,0 +1,1679 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY Umrah Planner | Independent Journey to the Sacred</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A227;
+            --gold-light: #E8D5A3;
+            --emerald: #1B4D3E;
+            --emerald-dark: #0D2818;
+            --cream: #FDF8F0;
+            --sand: #F5E6D3;
+            --ink: #1A1A2E;
+            --burgundy: #722F37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Decorative Islamic Pattern Background */
+        .pattern-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L30 60M0 30L60 30M0 0L60 60M60 0L0 60' stroke='%231B4D3E' stroke-width='1' fill='none'/%3E%3Ccircle cx='30' cy='30' r='15' stroke='%231B4D3E' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            animation: shimmer 15s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--cream);
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.02em;
+        }
+
+        header p {
+            color: var(--gold-light);
+            font-size: 1.1rem;
+            margin-top: 0.75rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Introduction Card */
+        .intro-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border-left: 4px solid var(--gold);
+        }
+
+        .intro-card h2 {
+            font-family: 'Amiri', serif;
+            color: var(--emerald);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-card p {
+            color: #555;
+            font-size: 1rem;
+        }
+
+        /* Progress Tracker */
+        .progress-container {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: var(--sand);
+            z-index: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .progress-step:hover {
+            transform: translateY(-2px);
+        }
+
+        .step-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--sand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--emerald);
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .progress-step.active .step-icon {
+            background: var(--emerald);
+            color: white;
+        }
+
+        .progress-step.completed .step-icon {
+            background: var(--gold);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+            color: #777;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .progress-step.active .step-label {
+            color: var(--emerald);
+            font-weight: 600;
+        }
+
+        /* Section Cards */
+        .section {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .section-header h3 {
+            font-family: 'Amiri', serif;
+            color: var(--cream);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .section-content {
+            padding: 2rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--sand);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            background: var(--cream);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--emerald);
+            background: white;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .checkbox-group:hover {
+            background: var(--sand);
+        }
+
+        .checkbox-group.checked {
+            border-color: var(--gold);
+            background: rgba(201, 162, 39, 0.1);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--emerald);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-label {
+            flex: 1;
+        }
+
+        .checkbox-label strong {
+            display: block;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .checkbox-label span {
+            font-size: 0.875rem;
+            color: #666;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, rgba(27, 77, 62, 0.08) 0%, rgba(27, 77, 62, 0.03) 100%);
+            border-left: 4px solid var(--emerald);
+            padding: 1.25rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            color: var(--emerald);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box p, .info-box ul {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .info-box ul {
+            margin-left: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, rgba(114, 47, 55, 0.08) 0%, rgba(114, 47, 55, 0.03) 100%);
+            border-left: 4px solid var(--burgundy);
+            padding: 1.25rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box h4 {
+            color: var(--burgundy);
+        }
+
+        .gold-box {
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.15) 0%, rgba(201, 162, 39, 0.05) 100%);
+            border-left: 4px solid var(--gold);
+            padding: 1.25rem;
+            border-radius: 0 10px 10px 0;
+            margin: 1.5rem 0;
+        }
+
+        .gold-box h4 {
+            color: #8B7020;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(27, 77, 62, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--sand);
+            color: var(--ink);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold-light);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #A88420 100%);
+            color: white;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Links */
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            background: var(--cream);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            margin-bottom: 0.75rem;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .resource-link:hover {
+            background: white;
+            border-color: var(--emerald);
+            transform: translateX(4px);
+        }
+
+        .resource-link .link-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--emerald);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .resource-link .link-text strong {
+            display: block;
+            color: var(--emerald);
+            margin-bottom: 0.125rem;
+        }
+
+        .resource-link .link-text span {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Packing Grid */
+        .packing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .packing-category {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .packing-category h5 {
+            color: var(--emerald);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .packing-category ul {
+            list-style: none;
+        }
+
+        .packing-category li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--sand);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .packing-category li:last-child {
+            border-bottom: none;
+        }
+
+        /* Cost Calculator */
+        .calculator {
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .calc-row:last-child {
+            border-bottom: none;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--emerald);
+        }
+
+        .calc-row.total {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--emerald);
+        }
+
+        .calc-input {
+            width: 120px;
+            text-align: right;
+            padding: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--sand);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px var(--sand);
+        }
+
+        .timeline-item h5 {
+            color: var(--emerald);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Summary Section */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .summary-card {
+            background: var(--cream);
+            padding: 1.25rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .summary-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card h5 {
+            color: var(--emerald);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .summary-card .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* Print Button */
+        .print-section {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+            border-radius: 16px;
+            margin-top: 2rem;
+        }
+
+        .print-section h3 {
+            color: var(--cream);
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .print-section p {
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Dua Section */
+        .dua-card {
+            background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .dua-card .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.75rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            direction: rtl;
+        }
+
+        .dua-card .translation {
+            color: var(--cream);
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--emerald-dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .progress-bar::before {
+                left: 20px;
+                right: 20px;
+            }
+
+            .step-label {
+                font-size: 0.65rem;
+            }
+
+            .section-content {
+                padding: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .progress-container, .btn-group, .pattern-overlay, .print-section {
+                display: none !important;
+            }
+
+            .section {
+                display: block !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none !important;
+            }
+
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            header {
+                background: #1B4D3E !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .section-header {
+                background: #1B4D3E !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .checkbox-group {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            main {
+                padding: 0 !important;
+            }
+
+            .info-box, .warning-box, .gold-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern-overlay"></div>
+
+    <header>
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <h1>DIY Umrah Planner</h1>
+        <p>Your Independent Journey to the Sacred — Without a Travel Agency</p>
+    </header>
+
+    <main>
+        <div class="intro-card">
+            <h2>🕋 Plan Your Own Umrah from America</h2>
+            <p>This comprehensive guide empowers American Muslims to perform Umrah independently — obtaining your own visa, booking your own flights, and arranging accommodations without relying on expensive travel agencies. Follow each step carefully, and may Allah accept your pilgrimage.</p>
+        </div>
+
+        <!-- Progress Tracker -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-icon">📋</div>
+                    <span class="step-label">Eligibility</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-icon">🛂</div>
+                    <span class="step-label">Visa</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-icon">✈️</div>
+                    <span class="step-label">Flights</span>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-icon">🏨</div>
+                    <span class="step-label">Hotels</span>
+                </div>
+                <div class="progress-step" data-step="5">
+                    <div class="step-icon">📱</div>
+                    <span class="step-label">Apps</span>
+                </div>
+                <div class="progress-step" data-step="6">
+                    <div class="step-icon">🧳</div>
+                    <span class="step-label">Prepare</span>
+                </div>
+                <div class="progress-step" data-step="7">
+                    <div class="step-icon">🤲</div>
+                    <span class="step-label">Rituals</span>
+                </div>
+                <div class="progress-step" data-step="8">
+                    <div class="step-icon">✅</div>
+                    <span class="step-label">Summary</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Eligibility -->
+        <section class="section active" id="section-1">
+            <div class="section-header">
+                <div class="icon">📋</div>
+                <h3>Step 1: Check Your Eligibility</h3>
+            </div>
+            <div class="section-content">
+                <p>Before beginning your Umrah planning, ensure you meet all requirements for independent travel to Saudi Arabia.</p>
+
+                <div class="info-box">
+                    <h4>✓ Basic Requirements for American Citizens</h4>
+                    <ul>
+                        <li>Valid U.S. passport with at least 6 months validity from entry date</li>
+                        <li>Must be Muslim to enter Makkah and Madinah</li>
+                        <li>Must be at least 18 years old (minors require guardian)</li>
+                        <li>Women can travel independently (no Mahram required since 2022)</li>
+                        <li>Meningococcal (ACWY) vaccination certificate required</li>
+                    </ul>
+                </div>
+
+                <div class="gold-box">
+                    <h4>💡 Good News for Americans</h4>
+                    <p>U.S. citizens are among the 66 countries eligible for the Saudi Tourist eVisa, which allows you to perform Umrah independently without going through a travel agency. This gives you complete flexibility in planning your journey.</p>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Confirm Your Readiness:</h4>
+                
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="passport-valid">
+                    <div class="checkbox-label">
+                        <strong>Valid U.S. Passport</strong>
+                        <span>Passport valid for at least 6 months beyond planned entry, with 2+ blank pages</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="muslim-faith">
+                    <div class="checkbox-label">
+                        <strong>Muslim Faith Declaration</strong>
+                        <span>I am a practicing Muslim intending to perform the sacred pilgrimage</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="health-ready">
+                    <div class="checkbox-label">
+                        <strong>Physically Prepared</strong>
+                        <span>I am in reasonable health to walk several miles daily and handle warm weather</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="financial-ready">
+                    <div class="checkbox-label">
+                        <strong>Financial Readiness</strong>
+                        <span>I have approximately $3,000–$6,000 budgeted for this independent Umrah</span>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Important Timing Note</h4>
+                    <p>Umrah visas are suspended during the Hajj season (typically 2-3 weeks before and during Hajj). For 2025, this blackout period is approximately June 4 – June 18. Plan your travel dates accordingly.</p>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="nextSection(2)">Continue to Visa Application →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Visa Application -->
+        <section class="section" id="section-2">
+            <div class="section-header">
+                <div class="icon">🛂</div>
+                <h3>Step 2: Obtain Your Saudi Visa</h3>
+            </div>
+            <div class="section-content">
+                <p>As an American citizen, you have the simplest visa option: the Saudi Tourist eVisa, which permits Umrah.</p>
+
+                <div class="gold-box">
+                    <h4>🎯 Best Option: Saudi Tourist eVisa</h4>
+                    <p>The Tourist eVisa is valid for 1 year with multiple entries, allowing stays of up to 90 days. It permits Umrah (except during Hajj season) and gives you complete flexibility without requiring agency involvement or pre-booked accommodations through the Nusuk platform.</p>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Official Visa Resources:</h4>
+
+                <a href="https://visa.visitsaudi.com/" target="_blank" class="resource-link">
+                    <div class="link-icon">🌐</div>
+                    <div class="link-text">
+                        <strong>Official Saudi eVisa Portal</strong>
+                        <span>visa.visitsaudi.com — Apply directly for your Tourist eVisa ($150-180 USD)</span>
+                    </div>
+                </a>
+
+                <div class="info-box">
+                    <h4>📝 Documents Needed for eVisa Application</h4>
+                    <ul>
+                        <li>Digital scan of passport bio page (clear and readable)</li>
+                        <li>Recent passport photo: white background, 2x2 inches, no glasses</li>
+                        <li>Valid credit/debit card for payment</li>
+                        <li>Email address for receiving your eVisa</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="travel-dates">Planned Travel Dates:</label>
+                    <input type="text" id="travel-dates" placeholder="e.g., March 15 - March 28, 2025">
+                </div>
+
+                <div class="form-group">
+                    <label for="visa-status">Visa Application Status:</label>
+                    <select id="visa-status">
+                        <option value="">Select status...</option>
+                        <option value="not-started">Not yet applied</option>
+                        <option value="applied">Application submitted</option>
+                        <option value="approved">Visa approved ✓</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="meningitis-vaccine">
+                    <div class="checkbox-label">
+                        <strong>Meningococcal Vaccination (ACWY)</strong>
+                        <span>Required for all Umrah pilgrims — must be administered at least 10 days before entry</span>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Visa vs. Umrah Visa Clarification</h4>
+                    <p>The Tourist eVisa does NOT require booking accommodations through the Nusuk Masar platform. The new Nusuk hotel booking requirements only apply to traditional "Umrah visas" issued through agencies. As a Tourist eVisa holder, you maintain complete freedom to book hotels independently.</p>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(1)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(3)">Continue to Flights →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Flight Booking -->
+        <section class="section" id="section-3">
+            <div class="section-header">
+                <div class="icon">✈️</div>
+                <h3>Step 3: Book Your Flights</h3>
+            </div>
+            <div class="section-content">
+                <p>Book flights to Jeddah (JED) — the closest major airport to Makkah — or Madinah (MED) if you prefer to start there.</p>
+
+                <div class="info-box">
+                    <h4>✈️ Recommended Airports</h4>
+                    <ul>
+                        <li><strong>Jeddah (JED)</strong> — King Abdulaziz International Airport, ~1.5 hours to Makkah</li>
+                        <li><strong>Madinah (MED)</strong> — Prince Mohammad bin Abdulaziz Airport, start with Madinah first</li>
+                        <li><strong>Riyadh (RUH)</strong> — Option if better flights available, then domestic to Jeddah</li>
+                    </ul>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Flight Search Resources:</h4>
+
+                <a href="https://www.google.com/flights" target="_blank" class="resource-link">
+                    <div class="link-icon">🔍</div>
+                    <div class="link-text">
+                        <strong>Google Flights</strong>
+                        <span>Compare prices across all airlines</span>
+                    </div>
+                </a>
+
+                <a href="https://www.skyscanner.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🔍</div>
+                    <div class="link-text">
+                        <strong>Skyscanner</strong>
+                        <span>Find the cheapest flight combinations</span>
+                    </div>
+                </a>
+
+                <a href="https://www.saudia.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🛫</div>
+                    <div class="link-text">
+                        <strong>Saudi Airlines (Saudia)</strong>
+                        <span>National carrier with direct routes from major U.S. cities</span>
+                    </div>
+                </a>
+
+                <a href="https://www.emirates.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🛫</div>
+                    <div class="link-text">
+                        <strong>Emirates</strong>
+                        <span>Excellent connections via Dubai</span>
+                    </div>
+                </a>
+
+                <div class="gold-box">
+                    <h4>💡 Pro Tips for Cheaper Flights</h4>
+                    <ul>
+                        <li>Book 3-6 months in advance for best prices</li>
+                        <li>Avoid Ramadan dates (prices surge significantly)</li>
+                        <li>Mid-week departures (Tue/Wed) are often cheaper</li>
+                        <li>Consider flying into Jeddah, out of Madinah (or vice versa)</li>
+                        <li>Off-season (June-October, post-Hajj) offers lowest fares</li>
+                    </ul>
+                </div>
+
+                <div class="form-group">
+                    <label for="departure-city">Departure City:</label>
+                    <input type="text" id="departure-city" placeholder="e.g., New York (JFK), Los Angeles (LAX)">
+                </div>
+
+                <div class="form-group">
+                    <label for="flight-cost">Estimated Flight Cost (Round Trip):</label>
+                    <input type="text" id="flight-cost" placeholder="e.g., $1,200">
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="flights-booked">
+                    <div class="checkbox-label">
+                        <strong>Flights Booked</strong>
+                        <span>I have confirmed my round-trip flight reservations</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(2)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(4)">Continue to Hotels →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Accommodation -->
+        <section class="section" id="section-4">
+            <div class="section-header">
+                <div class="icon">🏨</div>
+                <h3>Step 4: Book Accommodations</h3>
+            </div>
+            <div class="section-content">
+                <p>Choose hotels in Makkah (near Masjid al-Haram) and Madinah (near Masjid an-Nabawi). Walking distance to the mosques is ideal.</p>
+
+                <div class="info-box">
+                    <h4>📍 Location Priority</h4>
+                    <p>Hotels within 500 meters of Haram in Makkah and within walking distance of Masjid an-Nabawi in Madinah are highly recommended. While more expensive, they save transportation costs and time, allowing you to pray all five daily prayers in the mosques.</p>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Hotel Booking Resources:</h4>
+
+                <a href="https://www.booking.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🏨</div>
+                    <div class="link-text">
+                        <strong>Booking.com</strong>
+                        <span>Large selection with free cancellation options</span>
+                    </div>
+                </a>
+
+                <a href="https://www.agoda.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🏨</div>
+                    <div class="link-text">
+                        <strong>Agoda</strong>
+                        <span>Often has better prices for Middle East hotels</span>
+                    </div>
+                </a>
+
+                <a href="https://www.hotelsinmakkah.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🕋</div>
+                    <div class="link-text">
+                        <strong>Hotels in Makkah</strong>
+                        <span>Specialized platform for Umrah accommodations</span>
+                    </div>
+                </a>
+
+                <div class="gold-box">
+                    <h4>🏨 Popular Hotel Recommendations</h4>
+                    <p><strong>Makkah (near Haram):</strong> Hilton Suites, Fairmont, Pullman ZamZam, Swissôtel, or budget options like Al Safwah Tower Hotel</p>
+                    <p style="margin-top: 0.5rem;"><strong>Madinah (near Prophet's Mosque):</strong> Dar Al Taqwa, Anwar Al Madinah Movenpick, Millennium Al Aqeeq, or budget options like Al Madinah Harmony Hotel</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="makkah-hotel">Makkah Hotel:</label>
+                    <input type="text" id="makkah-hotel" placeholder="Hotel name and number of nights">
+                </div>
+
+                <div class="form-group">
+                    <label for="madinah-hotel">Madinah Hotel:</label>
+                    <input type="text" id="madinah-hotel" placeholder="Hotel name and number of nights">
+                </div>
+
+                <div class="form-group">
+                    <label for="hotel-cost">Total Accommodation Cost:</label>
+                    <input type="text" id="hotel-cost" placeholder="e.g., $1,500">
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Makkah vs. Madinah First?</h4>
+                    <p>If arriving via Jeddah, you can go to Makkah first (perform Umrah), then travel to Madinah. If arriving via Madinah airport, visit Madinah first, then Makkah. The Prophet ﷺ made dua for Madinah, so visiting both cities is highly recommended.</p>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="hotels-booked">
+                    <div class="checkbox-label">
+                        <strong>Hotels Booked</strong>
+                        <span>I have confirmed reservations in both Makkah and Madinah</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(3)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(5)">Continue to Essential Apps →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Essential Apps -->
+        <section class="section" id="section-5">
+            <div class="section-header">
+                <div class="icon">📱</div>
+                <h3>Step 5: Download Essential Apps</h3>
+            </div>
+            <div class="section-content">
+                <p>These apps are essential for navigating your Umrah experience and obtaining required permits.</p>
+
+                <div class="gold-box">
+                    <h4>📱 MANDATORY: Nusuk App</h4>
+                    <p>The Nusuk app is required for booking your Rawdah (Riaz ul Jannah) permit in Masjid an-Nabawi. Download it BEFORE traveling and create your account using your passport details.</p>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Required & Recommended Apps:</h4>
+
+                <a href="https://nusuk.sa" target="_blank" class="resource-link">
+                    <div class="link-icon">🕋</div>
+                    <div class="link-text">
+                        <strong>Nusuk (نُسُك)</strong>
+                        <span>REQUIRED — Official Ministry app for permits and Umrah services</span>
+                    </div>
+                </a>
+
+                <a href="https://careem.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🚗</div>
+                    <div class="link-text">
+                        <strong>Careem</strong>
+                        <span>Ride-hailing app widely used in Saudi Arabia (like Uber)</span>
+                    </div>
+                </a>
+
+                <a href="https://uber.com" target="_blank" class="resource-link">
+                    <div class="link-icon">🚗</div>
+                    <div class="link-text">
+                        <strong>Uber</strong>
+                        <span>Also available in Saudi Arabia for transportation</span>
+                    </div>
+                </a>
+
+                <div class="resource-link">
+                    <div class="link-icon">🗺️</div>
+                    <div class="link-text">
+                        <strong>Google Maps</strong>
+                        <span>Navigation and finding locations (download offline maps)</span>
+                    </div>
+                </div>
+
+                <div class="resource-link">
+                    <div class="link-icon">💬</div>
+                    <div class="link-text">
+                        <strong>WhatsApp</strong>
+                        <span>Primary communication app in Saudi Arabia</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>📲 Nusuk App Setup Steps</h4>
+                    <ul>
+                        <li>Download from App Store or Google Play</li>
+                        <li>Register using your passport number and email</li>
+                        <li>Wait 24-48 hours after visa issuance before registering</li>
+                        <li>Use the app to book Rawdah permit time slots in Madinah</li>
+                        <li>Keep the app active — you'll need to show QR codes for permits</li>
+                    </ul>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="nusuk-downloaded">
+                    <div class="checkbox-label">
+                        <strong>Nusuk App Downloaded & Registered</strong>
+                        <span>I have created my account and linked my passport</span>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox" id="careem-downloaded">
+                    <div class="checkbox-label">
+                        <strong>Transportation App Ready</strong>
+                        <span>I have Careem or Uber downloaded with payment method added</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(4)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(6)">Continue to Preparation →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Preparation & Packing -->
+        <section class="section" id="section-6">
+            <div class="section-header">
+                <div class="icon">🧳</div>
+                <h3>Step 6: Preparation & Packing</h3>
+            </div>
+            <div class="section-content">
+                <p>Proper preparation ensures a smooth and spiritually focused Umrah experience.</p>
+
+                <div class="packing-grid">
+                    <div class="packing-category">
+                        <h5>👔 Clothing (Men)</h5>
+                        <ul>
+                            <li>☐ 2 sets of white Ihram towels</li>
+                            <li>☐ Ihram belt/pouch for valuables</li>
+                            <li>☐ Comfortable sandals (no stitching for Ihram)</li>
+                            <li>☐ Regular clothes for Madinah</li>
+                            <li>☐ Light jacket (mosques are air-conditioned)</li>
+                        </ul>
+                    </div>
+
+                    <div class="packing-category">
+                        <h5>👗 Clothing (Women)</h5>
+                        <ul>
+                            <li>☐ Loose, modest abayas (black recommended)</li>
+                            <li>☐ Comfortable hijabs</li>
+                            <li>☐ Socks for marble floors</li>
+                            <li>☐ Comfortable walking shoes</li>
+                            <li>☐ Light layers (AC in mosques)</li>
+                        </ul>
+                    </div>
+
+                    <div class="packing-category">
+                        <h5>📚 Spiritual Items</h5>
+                        <ul>
+                            <li>☐ Small Quran or Quran app</li>
+                            <li>☐ Dua book for Umrah</li>
+                            <li>☐ Prayer beads (Tasbih)</li>
+                            <li>☐ Notebook for reflections</li>
+                            <li>☐ List of duas and people to pray for</li>
+                        </ul>
+                    </div>
+
+                    <div class="packing-category">
+                        <h5>🏥 Health & Essentials</h5>
+                        <ul>
+                            <li>☐ Prescription medications</li>
+                            <li>☐ Pain relievers (walking is extensive)</li>
+                            <li>☐ Sunscreen SPF 50+</li>
+                            <li>☐ Unscented toiletries (for Ihram)</li>
+                            <li>☐ Small first aid kit</li>
+                        </ul>
+                    </div>
+
+                    <div class="packing-category">
+                        <h5>📱 Tech & Documents</h5>
+                        <ul>
+                            <li>☐ Phone with apps installed</li>
+                            <li>☐ Portable charger / power bank</li>
+                            <li>☐ Universal adapter (Type G)</li>
+                            <li>☐ Passport copies (printed & digital)</li>
+                            <li>☐ Visa printout</li>
+                        </ul>
+                    </div>
+
+                    <div class="packing-category">
+                        <h5>💵 Money Matters</h5>
+                        <ul>
+                            <li>☐ Credit cards (Visa/MC widely accepted)</li>
+                            <li>☐ Some Saudi Riyals cash</li>
+                            <li>☐ Travel notification to your bank</li>
+                            <li>☐ Budget for ZamZam water (to bring home)</li>
+                            <li>☐ Small bills for tips</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>💉 Required & Recommended Vaccinations</h4>
+                    <ul>
+                        <li><strong>REQUIRED:</strong> Meningococcal ACWY vaccine (within 3 years, at least 10 days before entry)</li>
+                        <li><strong>Recommended:</strong> Flu shot, COVID-19 (check current requirements)</li>
+                        <li><strong>Recommended:</strong> Routine vaccines up to date</li>
+                    </ul>
+                </div>
+
+                <div class="gold-box">
+                    <h4>💳 Money & Budget Tips</h4>
+                    <p>Exchange rate: approximately 3.75 SAR = $1 USD. Credit cards work at most hotels, restaurants, and shops. ATMs are widely available near the Harams. Bring $200-300 in cash for small purchases and ZamZam water containers.</p>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Cost Estimator:</h4>
+
+                <div class="calculator">
+                    <div class="calc-row">
+                        <span>Saudi Tourist eVisa</span>
+                        <span>~$180</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Round-trip Flights (from USA)</span>
+                        <input type="number" class="calc-input" id="calc-flights" placeholder="$1,200" oninput="calculateTotal()">
+                    </div>
+                    <div class="calc-row">
+                        <span>Hotels (Makkah + Madinah, ~10 nights)</span>
+                        <input type="number" class="calc-input" id="calc-hotels" placeholder="$1,500" oninput="calculateTotal()">
+                    </div>
+                    <div class="calc-row">
+                        <span>Local Transportation (Careem/Uber)</span>
+                        <input type="number" class="calc-input" id="calc-transport" placeholder="$150" oninput="calculateTotal()">
+                    </div>
+                    <div class="calc-row">
+                        <span>Food & Miscellaneous</span>
+                        <input type="number" class="calc-input" id="calc-food" placeholder="$300" oninput="calculateTotal()">
+                    </div>
+                    <div class="calc-row total">
+                        <span>Estimated Total</span>
+                        <span id="calc-total">$3,330</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(5)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(7)">Continue to Umrah Rituals →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Umrah Rituals Guide -->
+        <section class="section" id="section-7">
+            <div class="section-header">
+                <div class="icon">🤲</div>
+                <h3>Step 7: Performing Umrah</h3>
+            </div>
+            <div class="section-content">
+                <p>Umrah consists of four essential rituals. Study these steps before your journey and bring a dua book for reference.</p>
+
+                <div class="dua-card">
+                    <div class="arabic">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ</div>
+                    <div class="translation">"Here I am, O Allah, here I am. Here I am, You have no partner, here I am."</div>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">The Four Pillars of Umrah:</h4>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h5>1. Ihram (إحرام) — State of Consecration</h5>
+                        <p>Enter the state of Ihram before crossing the Miqat (boundary). Perform ghusl, wear Ihram garments (for men: two white unstitched cloths), make intention for Umrah, and begin reciting Talbiyah. Women wear regular modest clothing.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h5>2. Tawaf (طواف) — Circumambulation of Ka'bah</h5>
+                        <p>Circle the Ka'bah seven times counter-clockwise, starting from the Black Stone (Hajar al-Aswad). Men should do Raml (brisk walking) in the first three circuits. Make dua throughout. After Tawaf, pray 2 raka'at behind Maqam Ibrahim.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h5>3. Sa'i (سعي) — Walking Between Safa and Marwah</h5>
+                        <p>Walk between the hills of Safa and Marwah seven times, starting at Safa. Men should jog in the green-lit section. Make dua at each hill. This commemorates Hajar's search for water for Ismail (AS).</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <h5>4. Halq/Taqsir (حلق/تقصير) — Cutting Hair</h5>
+                        <p>Men shave their heads completely (Halq) or shorten hair equally from all sides (Taqsir). Women cut a fingertip-length from their hair. This completes the Umrah, and you exit the state of Ihram.</p>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h4>🕋 After Completing Umrah</h4>
+                    <ul>
+                        <li>Drink ZamZam water and make dua</li>
+                        <li>You may now change into regular clothes</li>
+                        <li>Perform additional Tawaf (Nafl) if desired</li>
+                        <li>Spend time in prayer and reflection at Masjid al-Haram</li>
+                    </ul>
+                </div>
+
+                <div class="gold-box">
+                    <h4>🕌 While in Madinah</h4>
+                    <ul>
+                        <li>Pray 40 prayers (8 days) in Masjid an-Nabawi if possible</li>
+                        <li>Visit Rawdah (Riaz ul Jannah) — book permit via Nusuk app</li>
+                        <li>Send salutations upon the Prophet ﷺ at his blessed grave</li>
+                        <li>Visit Masjid Quba (first mosque in Islam)</li>
+                        <li>Visit Uhud and the martyrs' graveyard</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Things Prohibited in Ihram</h4>
+                    <p>While in Ihram: no cutting hair/nails, no perfume/scented products, no covering head (men), no face covering (women), no marital relations, no hunting, no marriage contracts.</p>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(6)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextSection(8)">View Summary & Checklist →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Summary -->
+        <section class="section" id="section-8">
+            <div class="section-header">
+                <div class="icon">✅</div>
+                <h3>Your Umrah Planning Summary</h3>
+            </div>
+            <div class="section-content">
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="icon">🛂</div>
+                        <h5>Visa</h5>
+                        <div class="value" id="summary-visa">Pending</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="icon">✈️</div>
+                        <h5>Flights</h5>
+                        <div class="value" id="summary-flights">Pending</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="icon">🏨</div>
+                        <h5>Hotels</h5>
+                        <div class="value" id="summary-hotels">Pending</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="icon">📱</div>
+                        <h5>Nusuk App</h5>
+                        <div class="value" id="summary-nusuk">Pending</div>
+                    </div>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem; color: var(--emerald);">Pre-Departure Checklist:</h4>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Passport valid for 6+ months</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Saudi Tourist eVisa approved and printed</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Flights booked and confirmed</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Hotels booked in Makkah and Madinah</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Meningococcal vaccination certificate</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Nusuk app downloaded and registered</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Ihram garments purchased</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Dua book and spiritual preparation complete</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Bank notified of international travel</strong>
+                    </div>
+                </div>
+
+                <div class="checkbox-group" onclick="toggleCheckbox(this, event)">
+                    <input type="checkbox">
+                    <div class="checkbox-label">
+                        <strong>Enrolled in STEP (Smart Traveler Enrollment Program)</strong>
+                    </div>
+                </div>
+
+                <div class="dua-card" style="margin-top: 2rem;">
+                    <div class="arabic">اللَّهُمَّ اجْعَلْهَا عُمْرَةً مَبْرُورَةً وَذَنْباً مَغْفُوراً</div>
+                    <div class="translation">"O Allah, make this an accepted Umrah and forgive my sins."</div>
+                </div>
+
+                <div class="print-section">
+                    <h3>Ready for Your Journey?</h3>
+                    <p>Save your checklist as a PDF to print or access offline. May Allah accept your Umrah!</p>
+                    <button class="btn btn-gold" onclick="printChecklist()">📄 Save as PDF</button>
+                    <p style="font-size: 0.85rem; margin-top: 1rem; opacity: 0.9;">When the print dialog opens, select "Save as PDF" as your printer destination.</p>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevSection(7)">← Back to Rituals</button>
+                    <button class="btn btn-primary" onclick="goToSection(1)">↺ Start Over</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>May Allah ﷻ accept your Umrah and grant you a blessed journey. تَقَبَّلَ اللهُ مِنَّا وَمِنْكُمْ</p>
+        <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--gold);">Developed and Compiled by Zaid Adib Ansari — The Balanced Middle Path Academy, LLC</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">This guide is for informational purposes. Always verify current requirements with official sources.</p>
+    </footer>
+
+    <script>
+        let currentSection = 1;
+
+        function goToSection(num) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            
+            // Show target section
+            document.getElementById(`section-${num}`).classList.add('active');
+            
+            // Update progress
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                step.classList.remove('active', 'completed');
+                if (index + 1 < num) step.classList.add('completed');
+                if (index + 1 === num) step.classList.add('active');
+            });
+
+            currentSection = num;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSection(num) {
+            goToSection(num);
+        }
+
+        function prevSection(num) {
+            goToSection(num);
+        }
+
+        // Progress step click handlers
+        document.querySelectorAll('.progress-step').forEach(step => {
+            step.addEventListener('click', function() {
+                const stepNum = parseInt(this.getAttribute('data-step'));
+                goToSection(stepNum);
+            });
+        });
+
+        // Checkbox toggle
+        function toggleCheckbox(element, event) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            
+            // If clicking directly on checkbox, it already toggled itself
+            if (event && event.target === checkbox) {
+                element.classList.toggle('checked', checkbox.checked);
+                updateSummary();
+                return;
+            }
+            
+            // If clicking elsewhere in the container, manually toggle
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('checked', checkbox.checked);
+            updateSummary();
+        }
+        
+        // Prevent checkbox clicks from bubbling (backup handler)
+        document.querySelectorAll('.checkbox-group input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const parent = this.closest('.checkbox-group');
+                parent.classList.toggle('checked', this.checked);
+                updateSummary();
+            });
+        });
+
+        // Cost calculator
+        function calculateTotal() {
+            const flights = parseFloat(document.getElementById('calc-flights').value) || 1200;
+            const hotels = parseFloat(document.getElementById('calc-hotels').value) || 1500;
+            const transport = parseFloat(document.getElementById('calc-transport').value) || 150;
+            const food = parseFloat(document.getElementById('calc-food').value) || 300;
+            const visa = 180;
+            
+            const total = visa + flights + hotels + transport + food;
+            document.getElementById('calc-total').textContent = `$${total.toLocaleString()}`;
+        }
+
+        // Update summary based on checkboxes
+        function updateSummary() {
+            const visaStatus = document.getElementById('visa-status')?.value;
+            const flightsBooked = document.getElementById('flights-booked')?.checked;
+            const hotelsBooked = document.getElementById('hotels-booked')?.checked;
+            const nusukDownloaded = document.getElementById('nusuk-downloaded')?.checked;
+
+            document.getElementById('summary-visa').textContent = 
+                visaStatus === 'approved' ? '✓ Approved' : 'Pending';
+            document.getElementById('summary-flights').textContent = 
+                flightsBooked ? '✓ Booked' : 'Pending';
+            document.getElementById('summary-hotels').textContent = 
+                hotelsBooked ? '✓ Booked' : 'Pending';
+            document.getElementById('summary-nusuk').textContent = 
+                nusukDownloaded ? '✓ Ready' : 'Pending';
+        }
+
+        // Listen for visa status changes
+        document.getElementById('visa-status')?.addEventListener('change', updateSummary);
+
+        // Initialize
+        updateSummary();
+
+        // Print/Save as PDF function
+        function printChecklist() {
+            // Store current section
+            const currentView = currentSection;
+            
+            // Show all sections for printing/PDF
+            document.querySelectorAll('.section').forEach(function(s) {
+                s.classList.add('active');
+                s.style.display = 'block';
+            });
+            
+            // Small delay to ensure DOM updates, then trigger print dialog
+            setTimeout(function() {
+                window.print();
+                
+                // Restore view after print dialog closes
+                setTimeout(function() {
+                    document.querySelectorAll('.section').forEach(function(s) {
+                        s.classList.remove('active');
+                        s.style.display = '';
+                    });
+                    goToSection(currentView);
+                }, 1000);
+            }, 300);
+        }
+        
+        // Also listen for keyboard shortcut (Ctrl+P / Cmd+P)
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                e.preventDefault();
+                printChecklist();
+            }
+        });
+    </script>
+</body>
+</html>
